@@ -1,0 +1,181 @@
+/*
+ * Name: Claude-Like Theme for Obsidian
+ * Architecture: 基于 Obsidian 原生变量的全局重构版
+ * Style: 纯净燕麦纸质感 / 砖红强调色 / 深色代码块
+ */
+
+/* ==========================================================
+ * 1. 全局核心变量定义 (Global Theme Variables)
+ * 采用原生变量，安全覆盖，绝不破坏 UI 组件和图标
+ * ========================================================== */
+.theme-light {
+    /* --- 核心背景色 --- */
+    --background-primary: #f2f0e9;       /* 主编辑区：燕麦纸米灰，极致护眼 */
+    --background-secondary: #e8e6df;     /* 侧边栏及后台：微深的纸色，形成层级 */
+    --background-secondary-alt: #e3e1da; /* 悬浮或次级元素的底色 */
+    
+    /* --- 顶部栏与标签页 --- */
+    --titlebar-background: var(--background-secondary);
+    --titlebar-background-focused: var(--background-secondary);
+    --tab-background-active: var(--background-primary);
+    --tab-text-active: var(--text-normal);
+    
+    /* --- 边框与分割线 --- */
+    --background-modifier-border: #dfdbd1; 
+    --divider-color: #dfdbd1;
+    --border-color: #dfdbd1;
+
+    /* --- 文字体系 --- */
+    --text-normal: #2a2926;              /* 暖炭灰，非纯黑 */
+    --text-muted: #86827d;               /* 弱化文字 */
+    --text-faint: #aba7a1;               /* 极弱文字 */
+    
+    /* --- 强调色 (Claude 砖橙色) --- */
+    --color-accent: #d97a53;
+    --text-accent: var(--color-accent); 
+    --text-accent-hover: #c46a47;
+    --interactive-accent: var(--color-accent);
+    --interactive-accent-hover: #c46a47;
+
+    /* --- 修复图标消失：显式定义图标颜色 --- */
+    --icon-color: #7a7771;               /* 柔和的深灰色图标 */
+    --icon-color-hover: #2a2926;
+    --icon-color-active: var(--color-accent);
+
+    /* --- 字体栈 --- */
+    --font-text-override: 'Inter', -apple-system, 'PingFang SC', sans-serif;
+    --font-monospace-override: 'JetBrains Mono', 'Consolas', monospace;
+    --font-text: var(--font-text-override);
+    --font-monospace: var(--font-monospace-override);
+
+    /* --- 原生引用块变量 --- */
+    --blockquote-border-thickness: 4px;
+    --blockquote-border-color: var(--color-accent);
+    --blockquote-background-color: var(--background-secondary);
+    
+    /* --- 交互与选中状态 --- */
+    --text-selection: rgba(217, 122, 83, 0.2); /* 橙色半透明选中高亮 */
+}
+
+/* ==========================================================
+ * 2. 核心排版增强 (Typography & Markdown)
+ * ========================================================== */
+
+/* 强制应用行高，增加呼吸感 */
+.markdown-rendered, 
+.markdown-source-view.mod-cm6 .cm-content {
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+/* --- 标题体系 --- */
+.markdown-rendered h1, .markdown-rendered h2, .markdown-rendered h3,
+.markdown-rendered h4, .markdown-rendered h5, .markdown-rendered h6,
+.cm-header {
+    font-weight: 600;
+    color: #11100f;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+    letter-spacing: -0.01em;
+}
+
+/* H1 增加 Typora 风格底部柔和分割线 */
+.markdown-rendered h1 { 
+    font-size: 2em; 
+    border-bottom: 1px solid var(--background-modifier-border); 
+    padding-bottom: 0.3em; 
+}
+.markdown-rendered h2 { font-size: 1.5em; }
+
+/* --- 引用块 (类似 Claude 的 AI 气泡提示) --- */
+.markdown-rendered blockquote {
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 1.2em 0;
+    color: var(--text-normal);
+    font-style: normal; /* 去除斜体，更具现代感 */
+}
+
+/* --- 表格 (八股文复盘必备) --- */
+.markdown-rendered table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1.5em 0;
+}
+.markdown-rendered th, .markdown-rendered td {
+    border: 1px solid var(--background-modifier-border);
+    padding: 12px 16px;
+}
+.markdown-rendered th {
+    background-color: var(--background-secondary);
+    font-weight: 600;
+    text-align: left;
+}
+
+/* --- 超链接 --- */
+.markdown-rendered a.internal-link,
+.markdown-rendered a.external-link {
+    color: var(--text-accent);
+    text-decoration: underline;
+    text-decoration-color: rgba(217, 122, 83, 0.3);
+    text-underline-offset: 3px;
+    transition: all 0.2s ease;
+}
+.markdown-rendered a:hover {
+    text-decoration-color: var(--text-accent);
+}
+
+/* --- 分割线 --- */
+.markdown-rendered hr {
+    border: none;
+    border-top: 2px dashed var(--background-modifier-border);
+    margin: 2em 0;
+}
+
+/* ==========================================================
+ * 3. 代码模块 (Code Blocks & Inline Code)
+ * 为 Java/后端选手专门优化
+ * ========================================================== */
+
+/* --- 行内代码 (浅灰背景 + 砖红文字) --- */
+.markdown-rendered code:not([class*="language-"]),
+.cm-s-obsidian span.cm-inline-code {
+    background-color: #ebe9e4 !important;
+    color: #c15c3d !important;
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-size: 0.85em;
+    font-family: var(--font-monospace) !important;
+}
+
+/* --- 多行代码块 (浅色统一版，完美贴合 Claude 质感) --- */
+.markdown-rendered pre {
+    background-color: #ebe9e4 !important; /* 使用和行内代码一致的浅燕麦灰 */
+    border-radius: 8px;
+    padding: 16px;
+    border: 1px solid var(--background-modifier-border);
+    box-shadow: none; /* 浅色模式下去掉阴影，更加干净扁平 */
+}
+.markdown-rendered pre code {
+    /* 删除了之前的强制亮色文字，让 Obsidian 原生的浅色语法高亮自动生效 */
+    font-family: var(--font-monospace) !important;
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+
+/* ==========================================================
+ * 4. UI 细节微调 (UI Polish)
+ * 仅用于修饰活动标签页等细节，不破坏结构
+ * ========================================================== */
+
+/* 给当前活动的标签页顶部加一丝 Claude 橙色提示线 */
+.workspace-tab-header.is-active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--color-accent);
+    border-radius: 2px 2px 0 0;
+}

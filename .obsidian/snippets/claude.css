@@ -1,0 +1,145 @@
+/*
+ * Name: Claude-Like Theme for Obsidian
+ * Inspired by: Typora_Claude-Like_Theme (by Muyiiiii)
+ * Adapted for Obsidian: 精简适配版
+ */
+
+.theme-light {
+    /* ========== 1. 核心色彩体系 (严格对齐 Claude 质感) ========== */
+    /* 背景色：主编辑区改为 Claude 质感的纸质米色，次要区域略深 */
+    --background-primary: #f7f6f3; 
+    --background-secondary: #edece8; 
+    --background-modifier-border: #e2e0d9; /* 柔和的边框色 */
+
+    /* 文字颜色：使用暖黑和暖灰，取代刺眼的纯黑 */
+    --text-normal: #2d2a26; 
+    --text-muted: #86827d;
+    
+    /* 核心品牌色：Claude 标志性的砖橙色 */
+    --text-accent: #d97a53; 
+    --text-accent-hover: #c46a47;
+    --interactive-accent: #d97a53;
+
+    /* ========== 2. 代码与模块配色 ========== */
+    /* 行内代码：浅灰背景 + 橙红色文字 */
+    --inline-code-background: #f3f2ee; 
+    --inline-code-color: #c15c3d; 
+    
+    /* 代码块：深色高级质感（非常适合 Java 等后端代码展示） */
+    --code-background: #1a1918; 
+    --code-normal: #e5e3df; 
+
+    /* ========== 3. 字体栈 ========== */
+    /* 优先使用 Inter，如果没有则回退到系统默认的无衬线字体 */
+    --font-text-override: 'Inter', -apple-system, 'PingFang SC', sans-serif;
+    --font-monospace-override: 'JetBrains Mono', 'Consolas', monospace;
+
+    /* ========== 4. 原生组件变量重写 (修复引用块、加粗等) ========== */
+    --blockquote-border-thickness: 4px;
+    --blockquote-border-color: var(--text-accent);
+    --blockquote-background-color: var(--background-secondary);
+    --blockquote-font-style: normal;
+}
+
+/* ==========================================================
+ * 核心排版覆写 (Typography & Layout)
+ * 针对 Obsidian 的 Markdown 渲染区进行精细化微调
+ * ========================================================== */
+
+/* 强制应用全局字体与行高，增加呼吸感 */
+.markdown-rendered, 
+.markdown-source-view.mod-cm6 .cm-content {
+    font-family: var(--font-text-override) !important;
+    color: var(--text-normal);
+    line-height: 1.7;
+}
+
+/* ========== 标题 (Headings) ========== */
+.markdown-rendered h1, .markdown-rendered h2, .markdown-rendered h3,
+.markdown-rendered h4, .markdown-rendered h5, .markdown-rendered h6,
+.cm-header {
+    font-weight: 600;
+    color: #11100f;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+    letter-spacing: -0.01em;
+}
+
+/* H1 底部加一条优雅的分割线，类似 Typora 风格 */
+.markdown-rendered h1 { 
+    font-size: 2em; 
+    border-bottom: 1px solid var(--background-modifier-border); 
+    padding-bottom: 0.3em; 
+}
+.markdown-rendered h2 { font-size: 1.5em; }
+
+/* ========== 引用块 (Blockquotes - 类似 Claude 的提示框) ========== */
+/* 仅针对阅读模式做圆角增强，避免破坏实时预览 (Live Preview) 的底层渲染 */
+.markdown-rendered blockquote {
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 1.2em 0;
+    color: var(--text-normal);
+}
+
+/* ========== 行内代码 (Inline Code) ========== */
+.markdown-rendered code:not([class*="language-"]),
+.cm-s-obsidian span.cm-inline-code {
+    background-color: var(--inline-code-background) !important;
+    color: var(--inline-code-color) !important;
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-size: 0.85em;
+    font-family: var(--font-monospace-override) !important;
+}
+
+/* ========== 代码块 (Code Blocks - 专为 LeetCode 和 Java 优化) ========== */
+.markdown-rendered pre {
+    background-color: var(--code-background) !important;
+    border-radius: 10px;
+    padding: 16px;
+    border: 1px solid rgba(0,0,0,0.1);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05); /* 添加微小阴影，增加立体感 */
+}
+.markdown-rendered pre code {
+    color: var(--code-normal) !important;
+    font-family: var(--font-monospace-override) !important;
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+
+/* ========== 表格 (Tables - 八股文复盘神器) ========== */
+.markdown-rendered table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1.5em 0;
+}
+.markdown-rendered th, .markdown-rendered td {
+    border: 1px solid var(--background-modifier-border);
+    padding: 12px 16px;
+}
+.markdown-rendered th {
+    background-color: var(--background-secondary);
+    font-weight: 600;
+    text-align: left;
+}
+
+/* ========== 链接 (Links) ========== */
+.markdown-rendered a.internal-link,
+.markdown-rendered a.external-link {
+    color: var(--text-accent);
+    text-decoration: underline;
+    text-decoration-color: rgba(217, 122, 83, 0.3);
+    text-underline-offset: 3px;
+    transition: all 0.2s ease;
+}
+.markdown-rendered a:hover {
+    text-decoration-color: var(--text-accent);
+}
+
+/* ========== 分割线 (Horizontal Rule) ========== */
+.markdown-rendered hr {
+    border: none;
+    border-top: 2px dashed var(--background-modifier-border);
+    margin: 2em 0;
+}
